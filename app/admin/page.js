@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { ArrowLeft, Award, BriefcaseBusiness, CalendarDays, Check, CircleAlert, ExternalLink, Eye, EyeOff, FileText, GraduationCap, ImagePlus, LayoutDashboard, Link2, LockKeyhole, LogIn, LogOut, Mail, MapPin, Pencil, Save, Tag, TrendingUp, UserRound, Wrench } from 'lucide-react';
+import { ArrowLeft, Award, BriefcaseBusiness, CalendarDays, Check, CircleAlert, ExternalLink, Eye, EyeOff, FileText, GraduationCap, ImagePlus, LayoutDashboard, Link2, LockKeyhole, LogIn, LogOut, Mail, MapPin, Pencil, Save, Tag, Trash2, TrendingUp, UserRound, Wrench } from 'lucide-react';
 import { adminRequest, signIn, uploadPortfolioFile } from '@/lib/portfolio-api';
 import { profile as defaultProfile } from '@/lib/data';
 

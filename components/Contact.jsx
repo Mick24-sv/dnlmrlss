@@ -2,9 +2,10 @@
 
 import { useState } from 'react';
 import { Mail, UserRound, MessageSquare, Send, Radio, Clock3, Globe } from 'lucide-react';
-import { profile } from '@/lib/data';
+import { usePortfolioProfile } from '@/components/PortfolioContentProvider';
 
 export default function Contact() {
+  const profile = usePortfolioProfile();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -49,29 +50,20 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative border-t border-neon-cyan/20 py-24 md:py-32">
-      {/* Background ambient glows */}
-      <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[450px] w-[600px] rounded-full bg-neon-cyan/10 blur-[150px]" />
+    <section id="contact" className="relative border-t border-line py-20 md:py-28">
 
       <div className="mx-auto max-w-content px-6 md:px-10">
-        <div className="corner-brackets relative overflow-hidden rounded-3xl border border-neon-cyan/40 bg-gradient-to-br from-cyber-card via-cyber-card/90 to-cyber-bg p-8 md:p-14 shadow-[0_0_50px_rgba(0,240,255,0.15)] backdrop-blur-xl">
-          {/* Subtle top scanline */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-neon-cyan to-transparent opacity-80" />
+        <div className="relative overflow-hidden rounded-2xl border border-line bg-cyber-card p-6 md:p-12">
 
           <div className="flex items-center gap-2 font-mono text-xs text-neon-cyan">
             <Radio size={16} aria-hidden="true" />
-            <span className="tracking-widest uppercase">TRANSMISSION TERMINAL</span>
+            <span>Contact</span>
           </div>
 
-          <h2 className="mt-4 text-3xl font-extrabold text-white md:text-5xl">
-            Get in{' '}
-            <span className="bg-gradient-to-r from-neon-cyan to-neon-pink bg-clip-text text-transparent">
-              Touch
-            </span>
-          </h2>
+          <h2 className="mt-4 text-3xl font-semibold tracking-tight text-white md:text-4xl">Let&apos;s work together</h2>
 
-          <p className="mt-5 max-w-2xl text-base leading-7 text-fog md:text-lg">
-            Have a project in mind or want to collaborate? Send me a message and I'll get back to you within 24 hours.
+          <p className="mt-4 max-w-2xl text-base leading-7 text-fog">
+            Have a project in mind or want to collaborate? Send me a message and I&apos;ll get back to you soon.
           </p>
 
           {/* Contact Form */}
@@ -89,7 +81,7 @@ export default function Contact() {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="w-full rounded-xl border border-line bg-cyber-bg/80 px-4 py-3 font-mono text-sm text-white placeholder-fog/40 transition-all focus:border-neon-cyan focus:outline-none focus:ring-2 focus:ring-neon-cyan/20"
+                  className="w-full rounded-lg border border-line bg-cyber-bg px-4 py-3 text-sm text-white placeholder-fog/50 transition focus:border-neon-cyan focus:outline-none focus:ring-2 focus:ring-neon-cyan/15"
                   placeholder="Your name"
                 />
               </div>
@@ -106,7 +98,7 @@ export default function Contact() {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="w-full rounded-xl border border-line bg-cyber-bg/80 px-4 py-3 font-mono text-sm text-white placeholder-fog/40 transition-all focus:border-neon-cyan focus:outline-none focus:ring-2 focus:ring-neon-cyan/20"
+                  className="w-full rounded-lg border border-line bg-cyber-bg px-4 py-3 text-sm text-white placeholder-fog/50 transition focus:border-neon-cyan focus:outline-none focus:ring-2 focus:ring-neon-cyan/15"
                   placeholder="your@email.com"
                 />
               </div>
@@ -124,7 +116,7 @@ export default function Contact() {
                 onChange={handleChange}
                 required
                 rows={5}
-                className="w-full rounded-xl border border-line bg-cyber-bg/80 px-4 py-3 font-mono text-sm text-white placeholder-fog/40 transition-all focus:border-neon-cyan focus:outline-none focus:ring-2 focus:ring-neon-cyan/20 resize-none"
+                className="w-full resize-none rounded-lg border border-line bg-cyber-bg px-4 py-3 text-sm text-white placeholder-fog/50 transition focus:border-neon-cyan focus:outline-none focus:ring-2 focus:ring-neon-cyan/15"
                 placeholder="Tell me about your project..."
               />
             </div>

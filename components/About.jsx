@@ -1,10 +1,11 @@
 'use client';
 
-import Image from 'next/image';
-import { profile } from '@/lib/data';
+import { usePortfolioProfile } from '@/components/PortfolioContentProvider';
 import TiltCard from '@/components/TiltCard';
+import { GraduationCap, MapPin } from 'lucide-react';
 
 export default function About() {
+  const profile = usePortfolioProfile();
   return (
     <section id="about" className="relative border-t border-neon-cyan/20 py-24 md:py-32">
       {/* Background glow orb */}
@@ -17,13 +18,7 @@ export default function About() {
             className="corner-brackets relative h-[520px] overflow-hidden rounded-3xl border border-neon-pink/30 bg-cyber-card shadow-[0_0_40px_rgba(255,0,127,0.15)]"
             glowColor="rgba(255, 0, 127, 0.2)"
           >
-            <Image
-              src="/images/Fashion.jpg"
-              alt="Mick Daniel Morales"
-              fill
-              sizes="(max-width: 768px) 100vw, 45vw"
-              className="object-cover object-center filter brightness-95 contrast-105"
-            />
+            <img src={profile.aboutImage || '/images/Fashion.jpg'} alt={profile.fullName} className="absolute inset-0 h-full w-full object-cover object-center brightness-95 contrast-105" />
             {/* Ambient cyber scanline */}
             <div className="pointer-events-none absolute inset-x-0 h-1 bg-gradient-to-r from-transparent via-neon-pink to-transparent opacity-75 shadow-[0_0_15px_#ff007f] animate-scanline" />
 
@@ -62,11 +57,11 @@ export default function About() {
             {/* System Specs */}
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               <div className="corner-brackets rounded-2xl border border-neon-cyan/25 bg-cyber-card/70 p-4 backdrop-blur-sm">
-                <p className="font-mono text-xs text-neon-cyan">LOCATION</p>
+                <p className="inline-flex items-center gap-2 font-mono text-xs text-neon-cyan"><MapPin size={14} aria-hidden="true" /> LOCATION</p>
                 <p className="mt-2 text-[1.05rem] font-medium text-white">{profile.location}</p>
               </div>
               <div className="corner-brackets rounded-2xl border border-neon-pink/25 bg-cyber-card/70 p-4 backdrop-blur-sm">
-                <p className="font-mono text-xs text-neon-pink">ACADEMIC INSTITUTION</p>
+                <p className="inline-flex items-center gap-2 font-mono text-xs text-neon-pink"><GraduationCap size={14} aria-hidden="true" /> ACADEMIC INSTITUTION</p>
                 <p className="mt-2 text-[1.05rem] font-medium text-white">{profile.school}</p>
               </div>
             </div>

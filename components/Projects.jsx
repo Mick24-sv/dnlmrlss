@@ -2,7 +2,8 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { CSS3DObject, CSS3DRenderer } from 'three/addons/renderers/CSS3DRenderer.js';
-import { projects } from '@/lib/data';
+import { projects as fallbackProjects } from '@/lib/data';
+import { readRows } from '@/lib/portfolio-api';
 import { Database, ArrowUpRight, ArrowLeft, ArrowRight, MoveHorizontal, CodeXml, Layers, Server, MapPin, Globe, Smartphone, CalendarDays, QrCode, BarChart3, Accessibility, Wrench } from 'lucide-react';
 
 const toolIcons = {
@@ -13,14 +14,21 @@ const toolIcons = {
   Reporting: BarChart3, 'In Development': Wrench, 'Responsive Design': Smartphone,
   Accessibility,
 };
-const step = Math.PI * 2 / projects.length;
-const wrap = n => (n % projects.length + projects.length) % projects.length;
 export default function Projects() {
   const hostRef = useRef(null), cards = useRef([]), api = useRef(null);
+  const [projects, setProjects] = useState(fallbackProjects);
   const [active, setActive] = useState(0);
   const [autoplay, setAutoplay] = useState(true);
   const autoplayRef = useRef(true);
   useEffect(() => {
+    readRows('portfolio_projects', 'select=*&order=sort_order.asc,name.asc')
+      .then(rows => setProjects(rows.map(project => ({ ...project, image: project.image_url || project.image, tools: project.tools || [] }))))
+      .catch(() => {});
+  }, []);
+  useEffect(() => {
+    if (!projects.length || !hostRef.current) return;
+    const step = Math.PI * 2 / projects.length;
+    const wrap = n => (n % projects.length + projects.length) % projects.length;
     const host = hostRef.current, scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(42, 1, 1, 5000);
     const renderer = new CSS3DRenderer();
@@ -147,7 +155,16 @@ export default function Projects() {
       objects.forEach(obj => { obj.element.inert = false; scene.remove(obj); host.appendChild(obj.element); });
       renderer.domElement.remove();
     };
-  }, []);
+  }, [projects]);
+  if (!projects.length) return (
+    <section id="archive" className="archive-section relative border-t border-line py-20 md:py-28">
+      <div className="mx-auto max-w-content px-6 md:px-10">
+        <p className="archive-eyebrow"><Database size={14} aria-hidden="true" /> REPOSITORY DATABASE</p>
+        <h2 className="mt-3 text-3xl font-extrabold text-white md:text-5xl">Complete Project Archive</h2>
+        <p className="mt-5 rounded-xl border border-line bg-cyber-card p-5 text-sm text-fog">No projects have been published yet.</p>
+      </div>
+    </section>
+  );
   return (
     <section id="archive" className="archive-section relative border-t border-neon-cyan/20 py-24 md:py-32">
       <div className="mx-auto max-w-content px-6 md:px-10">

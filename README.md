@@ -167,3 +167,25 @@
 </div>
 
 <img src="https://capsule-render.vercel.app/api?type=egg&color=0:ff00cc,50:302b63,100:0f0c29&height=150&section=footer" alt="Decorative footer" width="100%" />
+# Portfolio editor setup
+
+The private editor lives at `/admin`. It manages projects, achievements, skills, profile details, and portfolio images through Supabase.
+
+One-time Supabase setup:
+
+1. In **SQL Editor**, run the contents of `supabase/admin-setup.sql`. This creates the editable project, skills, and profile tables, seeds the current portfolio content, and adds authenticated write policies for the achievements table and the existing `achievement-certificates` bucket.
+2. In **Authentication → Users**, create your own admin user. Do not add a sign-up form to the website.
+3. In Supabase Auth settings, turn off **Allow new users to sign up** so only users you create in the dashboard can sign in and edit portfolio content.
+4. Open `/admin` on localhost or your deployed site and sign in with that account.
+
+Use **Profile & photos** to edit your details and upload the hero/About photos. Use **Projects**, **Achievements**, and **Skills** to add, edit, or delete entries and upload images or certificate PDFs. Public portfolio pages read this content from Supabase.
+
+## Supabase connection and file layout
+
+- Keep `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in the ignored `.env.local` file for local development. Do not add the `NEXT_PUBLIC_` prefix.
+- The browser calls same-origin routes under `app/api/`; those server routes read the Supabase environment variables and pass authenticated admin requests through Row Level Security.
+- `lib/portfolio-api.js` contains browser-side requests. `lib/supabase-server.js` contains server-only Supabase configuration and proxy helpers.
+- `app/admin/page.js` is the content editor. `app/api/admin/` handles sign-in, authenticated table changes, and uploads. `app/api/portfolio/` serves public read-only content.
+- When deploying, add `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` as Vercel environment variables with the same names.
+
+The publishable key is designed for public clients, but this app keeps it server-side. Never use a Supabase secret or `service_role` key in this portfolio app.

@@ -181,7 +181,7 @@ export default function AdminPage() {
     <main className="flex min-h-screen items-center justify-center bg-cyber-bg px-5 py-12 text-paper">
       <form onSubmit={handleLogin} className="w-full max-w-md rounded-2xl border border-line bg-cyber-card p-7 sm:p-9">
         <a href="/" className="inline-flex items-center gap-2 font-mono text-xs text-neon-cyan"><ArrowLeft size={14} /> BACK TO PORTFOLIO</a>
-        <p className="mt-8 inline-flex items-center gap-2 font-mono text-xs tracking-widest text-neon-cyan"><LayoutDashboard size={15} /> PORTFOLIO ADMIN</p>
+        <p className="mt-8 flex w-fit items-center gap-2 font-mono text-xs tracking-widest text-neon-cyan"><LayoutDashboard size={15} /> PORTFOLIO ADMIN</p>
         <h1 className="mt-2 text-3xl font-bold text-white">Sign in</h1>
         <p className="mt-3 text-sm leading-6 text-fog">Use the admin account you created in Supabase Authentication.</p>
         <label className="mt-6 block text-sm text-fog">Email

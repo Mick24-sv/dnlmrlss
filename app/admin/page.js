@@ -234,7 +234,7 @@ export default function AdminPage() {
 
         {(notice || error) && <div className={`mt-5 flex items-start gap-2 rounded-lg border px-4 py-3 text-sm ${error ? 'border-red-400/30 bg-red-400/5 text-red-200' : 'border-neon-cyan/25 bg-neon-cyan/5 text-neon-cyan'}`}>{error ? <CircleAlert size={16} /> : <Check size={16} />}{error || notice}</div>}
 
-        <div className={`mt-6 grid gap-8 ${tab === 'profile' ? 'lg:grid-cols-1' : 'lg:grid-cols-[minmax(0,1fr)_minmax(320px,.85fr)]'}`}>
+        <div className={`mt-6 grid items-start gap-8 ${tab === 'profile' ? 'lg:grid-cols-1' : 'lg:grid-cols-[minmax(0,1fr)_minmax(320px,.85fr)]'}`}>
           <section className="rounded-xl border border-line bg-cyber-card p-5 sm:p-6">
             <div className="mb-5 flex items-center justify-between"><h2 className="text-lg font-semibold text-white">{tab === 'profile' ? 'Edit profile and photos' : `${editing ? 'Edit' : 'Add'} ${tab === 'projects' ? 'project' : tab === 'achievements' ? 'achievement' : 'skill'}`}</h2>{editing && <button onClick={() => { setEditing(null); setProjectDraft(emptyProject); setAchievementDraft(emptyAchievement); setCapabilityDraft(emptyCapability); }} className="text-xs text-fog hover:text-white">Cancel edit</button>}</div>
             {tab === 'projects' ? <form className="grid gap-4 sm:grid-cols-2" onSubmit={saveProject}>

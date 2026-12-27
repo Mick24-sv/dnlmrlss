@@ -282,7 +282,7 @@ export default function AdminPage() {
 
           {tab !== 'profile' && <section>
             <h2 className="mb-3 text-sm font-semibold text-white">Your {tab}</h2>
-            <div className="space-y-3">
+            <div className="space-y-3 lg:max-h-[calc(100vh-15rem)] lg:overflow-y-auto lg:pr-2">
               {shownItems.map(item => <article key={item.id} className="rounded-xl border border-line bg-cyber-card p-4">
                   <div className="flex items-start justify-between gap-3"><div className="min-w-0"><h3 className="truncate text-sm font-semibold text-white">{item.name || item.title || item.label}</h3><p className="mt-1 line-clamp-2 text-xs leading-5 text-fog">{item.description || item.detail || item.category || item.issuer}</p></div><div className="flex shrink-0 gap-1"><button onClick={() => tab === 'projects' ? editProject(item) : tab === 'achievements' ? editAchievement(item) : editCapability(item)} className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-2 text-xs text-neon-cyan hover:bg-white/5"><Pencil size={13} /> Edit</button><button onClick={() => removeRow(tab === 'projects' ? 'project' : tab === 'achievements' ? 'achievement' : 'capability', item.id)} aria-label={`Delete ${item.name || item.title || item.label}`} className="rounded-md p-2 text-fog hover:bg-red-400/10 hover:text-red-300"><Trash2 size={14} /></button></div></div>
                 {item.image_url && <img src={item.image_url} alt="" className="mt-3 max-h-32 rounded-md object-contain" />}
